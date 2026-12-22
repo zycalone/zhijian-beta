@@ -95,7 +95,7 @@ if (beta) {
     const r = await fetch(new URL('updates.html', base))
     if (r.status !== 200) throw new Error('HTTP ' + r.status)
     const text = await r.text()
-    if (!text.includes("fetch('/beta.json") || !text.includes('window.parent.postMessage')) throw new Error('缺少取数或 postMessage 逻辑')
+    if (!text.includes("fetch('beta.json") || !text.includes('window.parent.postMessage')) throw new Error('缺少取数或 postMessage 逻辑')
     ok('电脑版更新桥 updates.html 存在且契约正确', '同源读取 beta.json 并 postMessage 给父页面')
   } catch (e) { bad('电脑版更新桥 updates.html', e.message) }
 }

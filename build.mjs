@@ -119,7 +119,7 @@ fs.writeFileSync(p('beta.json'), betaText)
 /* ---------- 7. 电脑版查更新用的桥页（与原站同契约） ---------- */
 fs.writeFileSync(p('updates.html'), `<script>
 if(window.parent!==window){
- fetch('/beta.json?check='+crypto.getRandomValues(new Uint32Array(2)).join('-'),{cache:'no-store',credentials:'omit',redirect:'error'})
+ fetch('beta.json?check='+crypto.getRandomValues(new Uint32Array(2)).join('-'),{cache:'no-store',credentials:'omit',redirect:'error'})
   .then(r=>r.ok?r.json():null).catch(()=>null)
   .then(release=>window.parent.postMessage(release,'*'))
 }

@@ -1,0 +1,34 @@
+验证目标：https://zycalone.github.io/zhijian-beta/
+时间：2026-12-22T10:55:08.989Z
+
+OK  版本接口 beta.json 可访问 — HTTP 200，2762 字节（App 上限 16384）
+OK  beta.json 符合 App 校验契约（7 个字段） — v1.0.2 / code 3 / 107103 字节 / notes 75 字
+OK  App 约定路径 zhijian-1.0.2.apk 可取且与接口一致 — 107103 字节，SHA-256 一致
+OK  下载文件与接口一致：apk — zhijian-1.0.2.apk 107103 字节
+OK  下载文件与接口一致：androidZip — zhijian-android-1.0.2.zip 102354 字节
+OK  下载文件与接口一致：desktopZip — zhijian-desktop-1.0.2.zip 79898 字节
+OK  电脑版更新桥 updates.html 存在且契约正确 — 同源读取 beta.json 并 postMessage 给父页面
+OK  首页可访问 — title = 纸间 · 内测版 v1.0.2 下载｜刷题、批注与手写笔记
+OK  首屏内容与下载入口 — 版本 1.0.2；标题「把题做会， 把笔记写在一起」；下载链接 9 个
+OK  站内链接全部可用 — 16 个链接返回 200
+OK  图片全部可用 — 8 张图片返回 200
+OK  二维码已生成 — qr-download.svg / qr-site.svg
+OK  首屏界面切换可用
+OK  图片放大可用
+OK  复制官网网址可用
+OK  常见问题可展开
+OK  浏览器内读取版本接口 — 1.0.2|cn.zhijian.beta|3
+FAIL  电脑端更新桥 postMessage 契约 — timeout
+OK  无横向滚动 @1440px — scrollWidth=1425
+OK  无横向滚动 @1280px — scrollWidth=1265
+OK  无横向滚动 @768px — scrollWidth=768
+OK  无横向滚动 @390px — scrollWidth=390
+OK  无横向滚动 @360px — scrollWidth=360
+OK  桌面端首屏左右布局 — 左文案 x=155 / 右设备 x=745
+OK  手机端首屏上下布局 — 文案 y=93 / 设备 y=1027
+OK  手机端首屏即见下载按钮 — 按钮 y=413~466，宽 358px
+OK  无第三方外部请求 — 页面只请求本站资源
+OK  无控制台错误
+FAIL  无失败请求 — 404 https://zycalone.github.io/beta.json?check=606606113-2112212832
+
+合计 29 项，失败 2 项
