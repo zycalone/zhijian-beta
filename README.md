@@ -1,28 +1,30 @@
-# 📥 [下载纸间安卓内测版 APK](https://github.com/zycalone/zhijian-beta/releases/download/v1.0.2/zhijian-1.0.2.apk)
+# 📥 [下载纸间安卓内测版 APK](https://github.com/zycalone/zhijian-beta/releases/download/v1.1.0/zhijian-1.1.0.apk)
 
-**v1.0.2**　·　安卓手机和平板　·　Android 8.0 及以上
+**v1.1.0**　·　安卓手机和平板　·　Android 8.0 及以上
 
-点击上方蓝色标题即可下载，无需登录 GitHub。下载后在手机的「文件管理 → 下载」中打开 `zhijian-1.0.2.apk`，按系统提示安装。
+点击上方蓝色标题即可下载，无需登录 GitHub。下载后在手机的「文件管理 → 下载」中打开 `zhijian-1.1.0.apk`，按系统提示安装。
 
-**下载不了 APK？** [下载备用 ZIP（含安装说明）](https://github.com/zycalone/zhijian-beta/releases/download/v1.0.2/zhijian-android-1.0.2.zip)，解压后打开里面的 APK。如果在微信里点不开，请从右上角菜单选择「在浏览器打开」。
+**下载不了 APK？** [下载备用 ZIP（含安装说明）](https://github.com/zycalone/zhijian-beta/releases/download/v1.1.0/zhijian-android-1.1.0.zip)，解压后打开里面的 APK。如果在微信里点不开，请从右上角菜单选择「在浏览器打开」。
 
 > **已安装旧版？** 请先在「设置 → 备份与恢复」中导出备份，再覆盖安装，保留原应用。
 >
 > 本批内测统一于 **2027 年 1 月 22 日 17:04（北京时间）** 截止。重装不会延期，到期后仍可导出备份。
 
-## 第一次使用
+## 导入题库
 
 纸间支持分屏刷题、手写批注和错题整理。内测版不含内置题库。联网打开「纸间·内测」，点击「导入题库」选择文件或粘贴题目，也可以直接写总笔记。
 
-[查看版本说明和下载附件](https://github.com/zycalone/zhijian-beta/releases/tag/v1.0.2)　·　[重新下载 APK](https://github.com/zycalone/zhijian-beta/releases/download/v1.0.2/zhijian-1.0.2.apk)
+可导入 Word（DOC、DOCX）、文字 PDF、扫描 PDF、CSV、TSV、TXT 和 JSON。每个文件最多 24 MB，PDF 最多 300 页。系统会在本机识别扫描页，若文字乱码，可勾选「整份 PDF 用扫描识别」后重新选择文件。请逐题对照原件，尤其要检查选项和答案。
+
+[查看版本说明和下载附件](https://github.com/zycalone/zhijian-beta/releases/tag/v1.1.0)　·　[重新下载 APK](https://github.com/zycalone/zhijian-beta/releases/download/v1.1.0/zhijian-1.1.0.apk)
 
 <details>
 <summary>如何选择下载文件？</summary>
 
 | 在 GitHub 上看到的文件 | 应该怎么选 |
 |---|---|
-| [zhijian-1.0.2.apk](https://github.com/zycalone/zhijian-beta/releases/download/v1.0.2/zhijian-1.0.2.apk) | **推荐**，安卓直接安装 |
-| [zhijian-android-1.0.2.zip](https://github.com/zycalone/zhijian-beta/releases/download/v1.0.2/zhijian-android-1.0.2.zip) | 备用，解压后安装 |
+| [zhijian-1.1.0.apk](https://github.com/zycalone/zhijian-beta/releases/download/v1.1.0/zhijian-1.1.0.apk) | **推荐**，安卓直接安装 |
+| [zhijian-android-1.1.0.zip](https://github.com/zycalone/zhijian-beta/releases/download/v1.1.0/zhijian-android-1.1.0.zip) | 备用，解压后安装 |
 | Code → Download ZIP、Source code | 仓库文件，安装应用时请跳过 |
 
 </details>
@@ -37,9 +39,9 @@
 <details>
 <summary>核对安装包信息</summary>
 
-- 应用 ID 为 `cn.zhijian.beta`，版本码为 3。
-- APK 大小为 107,103 字节。
-- APK 的 SHA-256 为 `5CBC442F8CFE8FFE3A73209F5DFD70DB61D38A24D77BB6D0D06D18E83B5CD1A0`。
+- 应用 ID 为 `cn.zhijian.beta`，版本码为 4。
+- APK 大小为 6,632,034 字节。
+- APK 的 SHA-256 为 `346AB1A3C2CD89DD5D90C8E3F27AD6DDEA963CE06E97A7BCCC06BEA19657C838`。
 
 </details>
 
