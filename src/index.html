@@ -49,15 +49,15 @@
         <h1>把题做会，<br>把笔记<em>写在一起</em></h1>
         <p class="lead">纸间是一款刷题与笔记应用：题库由你自己导入，边做题边批注，随课笔记与总笔记可以左右分屏手写，支持手写笔压感与整页导出。本页提供 <strong>Android 联网内测版 v{{VERSION}}</strong> 与<strong>电脑版</strong>下载，免费、无需注册；内测版不含内置题库，数据保存在你自己的设备上。</p>
         <div class="cta-row">
-          <a class="btn btn-primary" id="heroApk" href="{{APK_URL}}" download="{{APK_NAME}}">
+          <a class="btn btn-primary" id="heroApk" href="{{APK_FILE}}" download="{{APK_NAME}}">
             <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.2-4.2M12 15l-4.2-4.2M4 20h16"/></svg>
             下载 Android 内测版
           </a>
-          <a class="btn btn-ghost" id="heroPc" href="{{DZIP_URL}}" download="{{DZIP_NAME}}">
+          <a class="btn btn-ghost" id="heroPc" href="{{DZIP_FILE}}" download="{{DZIP_NAME}}">
             <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg>
             电脑版 ZIP {{DZIP_SIZE_TEXT}}
           </a>
-          <a class="btn btn-ghost btn-sm" href="{{AZIP_URL}}" download="{{AZIP_NAME}}">含说明的安卓分发包 {{AZIP_SIZE_TEXT}}</a>
+          <a class="btn btn-ghost btn-sm" href="{{AZIP_FILE}}" download="{{AZIP_NAME}}">含说明的安卓分发包 {{AZIP_SIZE_TEXT}}</a>
           <p class="cta-note" id="heroNote">v{{VERSION}} · APK {{APK_SIZE_TEXT}} · 2026-12-22 发布 · 适用于 Android {{MIN_ANDROID}} 及以上</p>
         </div>
         <div class="hero-meta">
@@ -240,7 +240,7 @@
       <div class="section-head reveal">
         <span class="eyebrow">在线更新</span>
         <h2>v{{VERSION}} 怎么检查更新</h2>
-        <p class="sub">这一版开始自带更新检查，接口就是本站的 <a href="{{JSON_URL}}">beta.json</a>。</p>
+        <p class="sub">这一版开始自带更新检查，接口就是本站的 <a href="beta.json">beta.json</a>。</p>
       </div>
       <div class="grid-2">
         <div class="card reveal" style="padding:22px">
@@ -296,14 +296,14 @@
       <div class="section-head reveal">
         <span class="eyebrow">版本更新</span>
         <h2>当前版本与更新日志</h2>
-        <p class="sub">内测版的更新记录。发布新版本时，<a href="{{JSON_URL}}">beta.json</a> 与下载文件一起更新，本页网址保持不变。</p>
+        <p class="sub">内测版的更新记录。发布新版本时，<a href="beta.json">beta.json</a> 与下载文件一起更新，本页网址保持不变。</p>
       </div>
       <div class="version-now reveal">
         <div>
           <h3>v{{VERSION}} <span style="font-size:13px;color:var(--muted);font-weight:600">版本码 {{VERSION_CODE}} · 2026-12-22 发布</span></h3>
           <p>包名 {{PACKAGE}} · Android {{MIN_ANDROID}} 及以上 · APK {{APK_SIZE_TEXT}} · 内测期 {{WIN_START}} ~ {{WIN_END}}（{{WIN_ZONE}}）</p>
         </div>
-        <a class="btn btn-primary" href="{{APK_URL}}" download="{{APK_NAME}}">
+        <a class="btn btn-primary" href="{{APK_FILE}}" download="{{APK_NAME}}">
           <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.2-4.2M12 15l-4.2-4.2M4 20h16"/></svg>
           下载 v{{VERSION}}
         </a>
@@ -365,7 +365,7 @@
             <div><dt>内测期限</dt><dd>{{WIN_END}}（{{WIN_ZONE}}）</dd></div>
           </dl>
           <div class="hash"><span>SHA-256</span><code id="apkHash">{{APK_SHA256}}</code><button class="copy-btn" data-copy="#apkHash" type="button">复制</button></div>
-          <a class="btn btn-primary" href="{{APK_URL}}" download="{{APK_NAME}}">
+          <a class="btn btn-primary" href="{{APK_FILE}}" download="{{APK_NAME}}">
             <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.2-4.2M12 15l-4.2-4.2M4 20h16"/></svg>
             下载 APK
           </a>
@@ -383,7 +383,7 @@
             <div><dt>内测期限</dt><dd>{{WIN_END}}（{{WIN_ZONE}}）</dd></div>
           </dl>
           <div class="hash"><span>SHA-256</span><code id="dzipHash">{{DZIP_SHA256}}</code><button class="copy-btn" data-copy="#dzipHash" type="button">复制</button></div>
-          <a class="btn" href="{{DZIP_URL}}" download="{{DZIP_NAME}}">
+          <a class="btn" href="{{DZIP_FILE}}" download="{{DZIP_NAME}}">
             <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.2-4.2M12 15l-4.2-4.2M4 20h16"/></svg>
             下载电脑版 ZIP
           </a>
@@ -401,7 +401,7 @@
           </dl>
           <div class="hash"><span>SHA-256</span><code id="azipHash">{{AZIP_SHA256}}</code><button class="copy-btn" data-copy="#azipHash" type="button">复制</button></div>
           <div class="dl-alt">
-            <a class="btn" href="{{AZIP_URL}}" download="{{AZIP_NAME}}">
+            <a class="btn" href="{{AZIP_FILE}}" download="{{AZIP_NAME}}">
               <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.2-4.2M12 15l-4.2-4.2M4 20h16"/></svg>
               下载分发包
             </a>
@@ -517,10 +517,10 @@
       </div>
       <div>
         <h4>资源</h4>
-        <a href="{{JSON_URL}}">版本信息接口 beta.json</a>
-        <a href="{{UPDATES_URL}}">更新查询桥 updates.html</a>
-        <a href="{{APK_URL}}" download="{{APK_NAME}}">Android 内测版 APK</a>
-        <a href="{{DZIP_URL}}" download="{{DZIP_NAME}}">电脑版 ZIP</a>
+        <a href="beta.json">版本信息接口 beta.json</a>
+        <a href="updates.html">更新查询桥 updates.html</a>
+        <a href="{{APK_FILE}}" download="{{APK_NAME}}">Android 内测版 APK</a>
+        <a href="{{DZIP_FILE}}" download="{{DZIP_NAME}}">电脑版 ZIP</a>
         <a href="{{README_URL}}" target="_blank" rel="noopener">内测说明.txt</a>
         <a href="#privacy">隐私说明</a>
       </div>
@@ -537,6 +537,7 @@
   <div class="zoom-inner"><img id="zoomImg" src="" alt=""><button class="copy-btn" id="zoomClose" type="button">关闭</button></div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/qr-client.js" defer></script>
 <script src="assets/site.js" defer></script>
 </body>
 </html>

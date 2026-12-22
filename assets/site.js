@@ -143,6 +143,29 @@
     tip.classList.add('show')
   }
 
+  /* ---------- 域名无关：按当前访问地址修正 canonical / 官网网址 / 二维码 ---------- */
+  const here = location.origin + location.pathname.replace(/index\.html$/, '')
+  const canonical = document.querySelector('link[rel=canonical]')
+  if (canonical) canonical.href = here
+  const ogUrl = document.querySelector('meta[property="og:url"]')
+  if (ogUrl) ogUrl.content = here
+  const siteUrlEl = $('#siteUrl')
+  if (siteUrlEl) siteUrlEl.textContent = here
+  const apkLink = $('a[href$=".apk"]')
+  const apkAbs = apkLink ? new URL(apkLink.getAttribute('href'), here).href : ''
+  const apkUrlText = $('#apkUrlText')
+  if (apkUrlText && apkAbs) apkUrlText.textContent = apkAbs
+  if (typeof window.makeQrSvgDataUrl === 'function') {
+    try {
+      if (apkAbs) {
+        const q = window.makeQrSvgDataUrl(apkAbs, { quiet: 3 })
+        $('#heroQr').src = q
+        const qrPanel = $('#siteQr')
+        if (qrPanel) qrPanel.src = window.makeQrSvgDataUrl(here, { quiet: 3 })
+      }
+    } catch (e) { /* 地址过长等异常时保留构建好的静态二维码 */ }
+  }
+
   /* ---------- 读取同源版本接口，提示是否有更新 ---------- */
   const baked = document.body.dataset.version || ''
   if (/^https?:$/.test(location.protocol)) {

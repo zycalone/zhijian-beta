@@ -51,7 +51,7 @@ fs.writeFileSync(p('assets', 'qr-site.png'), matrixToPng(toMatrix(url.site), { s
 fs.writeFileSync(p('assets', 'qr-download.png'), matrixToPng(toMatrix(url.apk), { scale: 8, quiet: 4 }))
 
 /* ---------- 4. 静态资源 ---------- */
-for (const f of ['site.css', 'site.js', 'favicon.svg']) fs.copyFileSync(p('src', f), p('assets', f))
+for (const f of ['site.css', 'site.js', 'qr-client.js', 'favicon.svg']) fs.copyFileSync(p('src', f), p('assets', f))
 fs.mkdirSync(p('assets', 'shots'), { recursive: true })
 for (const f of fs.readdirSync(p('src', 'shots'))) fs.copyFileSync(p('src', 'shots', f), p('assets', 'shots', f))
 
