@@ -1,0 +1,7 @@
+# 本地临时产物
+.edge-session/
+*.tmp
+*.log
+
+# 依赖目录（本站点零依赖，仅防御）
+node_modules/
