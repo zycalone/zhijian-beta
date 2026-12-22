@@ -3,7 +3,10 @@
 纸间（刷题 · 批注 · 手写笔记 App）**内测版 v1.0.2** 的官方网站。纯静态、零依赖，
 页面自身不引用任何第三方资源，可直接托管在 Gitee Pages / AtomGit Pages / GitHub Pages。
 
-线上地址：`https://<用户名>.gitee.io/zhijian/`（部署后填写，见 `docs/部署与维护.md`）
+线上地址：`https://zycalone.github.io/zhijian-beta/`（当前已上线并通过 29 项线上自检）
+国内镜像仓库：`https://gitee.com/zhijian-site/zhijian`（Gitee Pages 服务已停止，仅作国内下载源与代码镜像）
+
+> 国内站点通道的现状与可选方案见 `docs/部署与维护.md` 第一节。
 
 ## 这个站点是什么
 

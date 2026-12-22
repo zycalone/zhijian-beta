@@ -1,5 +1,5 @@
 验证目标：https://zycalone.github.io/zhijian-beta/
-时间：2026-12-22T10:56:48.237Z
+时间：2026-12-22T10:59:31.754Z
 
 OK  版本接口 beta.json 可访问 — HTTP 200，2762 字节（App 上限 16384）
 OK  beta.json 符合 App 校验契约（7 个字段） — v1.0.2 / code 3 / 107103 字节 / notes 75 字
