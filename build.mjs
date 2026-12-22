@@ -3,7 +3,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
-import { toSvg } from './tools/qr.mjs'
+import { toSvg, toMatrix } from './tools/qr.mjs'
+import { matrixToPng } from './tools/png.mjs'
 
 const root = import.meta.dirname
 const cfg = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf8'))
@@ -46,6 +47,8 @@ for (const [k, v] of Object.entries({ site: url.site, apk: url.apk }))
 fs.mkdirSync(p('assets'), { recursive: true })
 fs.writeFileSync(p('assets', 'qr-site.svg'), toSvg(url.site, { scale: 9, quiet: 3 }))
 fs.writeFileSync(p('assets', 'qr-download.svg'), toSvg(url.apk, { scale: 9, quiet: 3 }))
+fs.writeFileSync(p('assets', 'qr-site.png'), matrixToPng(toMatrix(url.site), { scale: 8, quiet: 4 }))
+fs.writeFileSync(p('assets', 'qr-download.png'), matrixToPng(toMatrix(url.apk), { scale: 8, quiet: 4 }))
 
 /* ---------- 4. 静态资源 ---------- */
 for (const f of ['site.css', 'site.js', 'favicon.svg']) fs.copyFileSync(p('src', f), p('assets', f))

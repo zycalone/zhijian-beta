@@ -45,7 +45,7 @@ function rsRemainder(data, divisor) {
 
 const getBit = (x, i) => ((x >>> i) & 1) !== 0
 
-function encode(text) {
+function encode(text, forceMask = null) {
   const bytes = [...Buffer.from(text, 'utf8')]
   let version = 0
   for (let v = 1; v <= 6; v++) {
@@ -204,32 +204,50 @@ function encode(text) {
     const pattern = [true, false, true, true, true, false, true, false, false, false, false]
     const quiet = [false, false, false, false, true, false, true, true, true, false, true]
     const finderPenalty = line => {
+      // 规范要求：1:1:3:1:1 且任一侧有 4 个浅色模块。行首行尾相当于各补 4 个浅色模块。
+      const padded = [...Array(4).fill(false), ...line, ...Array(4).fill(false)]
       let n = 0
-      for (let i = 0; i + 11 <= line.length; i++) {
-        const win = line.slice(i, i + 11)
-        if (win.every((v, k) => v === pattern[k]) || win.every((v, k) => v === quiet[k])) n++
+      for (let i = 0; i + 11 <= padded.length; i++) {
+        const win = padded.slice(i, i + 11)
+        if (win.every((v, k) => v === pattern[k])) n++
+        else if (win.every((v, k) => v === quiet[k])) n++
       }
       return n
     }
     for (let y = 0; y < size; y++) score += finderPenalty(modules[y]) * 40
     for (let x = 0; x < size; x++) score += finderPenalty(modules.map(row => row[x])) * 40
     const dark = modules.flat().filter(Boolean).length
-    const ratio = Math.abs(dark * 20 - size * size * 10) / (size * size)
-    score += Math.floor(ratio / 2) * 10
+    const total = size * size
+    // k = 最小的非负整数，使深浅比例落在 50%±5k% 内
+    const k = Math.max(0, Math.floor((Math.abs(dark * 20 - total * 10) + total - 1) / total) - 1)
+    score += k * 10
     return score
   }
 
   let best = { mask: 0, score: Infinity }
+  const scores = []
   for (let mask = 0; mask < 8; mask++) {
     applyMask(mask)
     drawFormat(mask)
     const score = penalty()
+    scores.push(score)
     if (score < best.score) best = { mask, score }
     applyMask(mask) // 还原
   }
+  if (forceMask !== null) best = { mask: forceMask, score: scores[forceMask] }
   applyMask(best.mask)
   drawFormat(best.mask)
-  return { size, modules, version, mask: best.mask }
+  return { size, modules, version, mask: best.mask, scores }
+}
+
+// 调试用：返回全部 8 个掩模的惩罚分
+export function maskScores(text) {
+  return encode(text).scores
+}
+
+// 调试用：强制指定掩模
+export function toMatrixWithMask(text, mask) {
+  return encode(text, mask).modules
 }
 
 export function toSvg(text, { scale = 8, quiet = 4, dark = '#0f172a', light = '#ffffff' } = {}) {
